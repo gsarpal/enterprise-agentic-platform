@@ -1,0 +1,15 @@
+agent:
+
+  name: enrollment_agent
+
+goal: Resolve Employer Mapping
+
+tools:
+
+  - parquet_reader
+
+  - employer_lookup
+
+prompt: enrollment_agent.txt
+
+memory: enabled

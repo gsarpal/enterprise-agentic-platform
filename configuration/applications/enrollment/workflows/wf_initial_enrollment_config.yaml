@@ -1,0 +1,47 @@
+workflow:
+
+  name: initial_enrollment
+
+  policy:
+    manual_review_enabled: true
+    confidence_threshold: 0.90
+    policy_type: confidence_based
+
+steps:
+
+  - id: employer_mapping
+
+    agent: enrollment_agent
+
+    consumes:
+      - source
+
+    produces:
+      business:
+        - employer_mapping_result
+      
+      explainability:
+        - employer_mapping_explanation
+      
+      metadata:
+        - employer_mapping_metadata
+
+  - id: validation
+
+    depends_on:
+      - employer_mapping
+
+    agent: validation_agent
+
+    consumes:
+      - employer_mapping_result
+
+    produces:
+      business:
+        - validation_result
+      
+      explainability:
+        - validation_explanation
+      
+      metadata:
+        - validation_metadata

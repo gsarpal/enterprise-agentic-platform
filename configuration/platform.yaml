@@ -1,0 +1,21 @@
+platform:
+  name: enterprise-agentic-platform
+  version: 1.0
+
+guardrails:
+
+  llm:
+    max_iterations: 5
+    allow_code_execution: false
+
+  security:
+    pii_masking_required: true
+
+  execution:
+    max_tool_calls: 10
+
+log:
+  path: logs
+  file_prefix: "RID_"
+  level: DEBUG
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

@@ -1,0 +1,45 @@
+name: enterprise-agentic-platform
+
+services:
+
+  postgres:
+    image: pgvector/pgvector:pg18
+
+    container_name: platform-postgres
+
+    hostname: platform-postgres
+
+    restart: unless-stopped 
+
+    environment:
+      POSTGRES_DB: platform_db
+      POSTGRES_USER: platform_admin
+      POSTGRES_PASSWORD: platform_admin_password
+
+      TZ: Asia/Kolkata
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U platform_admin -d platform_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+    networks:
+      - platform-network
+
+volumes:
+
+  postgres_data:
+    driver: local
+
+networks:
+
+  platform-network:
+    driver: bridge

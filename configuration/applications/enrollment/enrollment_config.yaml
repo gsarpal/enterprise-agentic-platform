@@ -1,0 +1,13 @@
+application:
+  name: enrollment
+  version: 1.0
+  default_workflow: initial_enrollment
+
+agents:
+  - enrollment_agent
+  - validation_agent
+
+workflows:
+  - initial_enrollment
+
+default_workflow: initial_enrollment

@@ -1,0 +1,21 @@
+policy:
+
+  execution:
+
+    retry_enabled: true
+
+    max_retries: 3
+
+    retry_delay_seconds: 5
+
+    stop_on_agent_failure: true
+
+    persist_artifacts: true
+
+    mandatory_artifacts:
+      - business_output
+      - explainability
+
+  reasoning:
+
+    allow_agent_replanning: false

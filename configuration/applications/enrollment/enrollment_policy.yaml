@@ -1,0 +1,17 @@
+policy:
+
+  decision:
+
+    confidence_threshold: 0.90
+
+    allow_new_employer_creation: false
+
+  governance:
+
+    require_audit_trail: true
+
+    pii_masking_enabled: true
+
+  execution:
+
+    manual_review_enabled: true
