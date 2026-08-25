@@ -1,0 +1,11 @@
+employee_id,first_name,last_name,employer_name,employer_address,employer_city,employer_state,employer_zip,plan_name,coverage_type,enrollment_date,effective_date,status
+EMP001,John,Smith,Acme Corporation Inc.,100 Main Street,New York,NY,10001,Premium Health Plan,Medical,2026-08-01,2026-09-01,ACTIVE
+EMP002,Sarah,Johnson,ACME CORP,100 Main St,New York,NY,10001,Premium Health Plan,Medical,2026-08-02,2026-09-01,ACTIVE
+EMP003,Michael,Brown,Acme Corporation,100 Main Street,New York,NY,10001,Basic Health Plan,Medical,2026-08-03,2026-09-01,ACTIVE
+EMP004,Emily,Davis,Global Technologies LLC,500 Market Street,San Francisco,CA,94105,Premium Health Plan,Medical,2026-08-04,2026-09-01,ACTIVE
+EMP005,David,Wilson,Global Tech,500 Market St,San Francisco,CA,94105,Basic Health Plan,Medical,2026-08-05,2026-09-01,ACTIVE
+EMP006,Robert,Taylor,Acme Corp,100 Main St.,New York,NY,10001,Premium Health Plan,Medical,2026-08-06,2026-09-01,ACTIVE
+EMP007,Jennifer,Anderson,"Global Technologies, LLC",500 Market Street,San Francisco,CA,94105,Premium Health Plan,Medical,2026-08-07,2026-09-01,ACTIVE
+EMP008,William,Thomas,Northstar Financial Services,200 Park Avenue,New York,NY,10017,Basic Health Plan,Medical,2026-08-08,2026-09-01,ACTIVE
+EMP009,Lisa,Jackson,NorthStar Financial,200 Park Ave,New York,NY,10017,Premium Health Plan,Medical,2026-08-09,2026-09-01,ACTIVE
+EMP010,Daniel,White,Acme Corporation Inc,100 Main Street,New York,NY,10001,Basic Health Plan,Medical,2026-08-10,2026-09-01,ACTIVE

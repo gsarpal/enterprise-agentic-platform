@@ -2,15 +2,19 @@ from runtime.execution_context import ExecutionContext
 from pathlib import Path
 import yaml
 from services.configuration.configuration_validator import ConfigurationValidator
+from runtime.agent_context import AgentContext
+import logging
 
 class AgentContextCreation:
-    def __init__(self, execution_context: ExecutionContext):
+    def __init__(self, execution_context: ExecutionContext, \
+                 config_validator: ConfigurationValidator, logger: logging.Logger):
         self.execution_context = execution_context
-        self.config_validator = ConfigurationValidator(self.execution_context)
+        self.config_validator = config_validator
+        self.logger = logger
 
 
 
-     def _read_agent_config(self):
+    def _read_agent_config(self):
         agent_names=[step["agent"] for step in self.config_validator["workflow"]["steps"]]        
          
     def _read_agent_context(self, agent_list: list):
@@ -26,26 +30,23 @@ class AgentContextCreation:
             with open(file_prompt, "r") as f:
                 agent_policy[agent] = f.read()
 
-            return agent_config, agent_policy
+        return agent_config, agent_policy
 
     def create_agent_context(
-        self,
-        agent_name: str,
-        workflow_context: dict
+        self
     ) -> AgentContext:
 
+        self.logger.info("Agent Context creation has started.")
         agent_list = self._read_agent_config()
 
-        agent_configs, agent_prompts = (
-            self._read_agent_context(agent_list)
-        )
+        agent_configs, agent_prompts = self._read_agent_context(agent_list)
 
         return AgentContext(
-            agent_name=agent_name,
-            agent_config=agent_configs[agent_name],
-            agent_prompt=agent_prompts[agent_name],
-            platform_guardrails=self.configuration["platform"]["guardrails"],
-            application_policy=self.configuration["application_policy"]["policy"],
-            workflow_policy=self.configuration["workflow_policy"]["policy"],
-            workflow_context=workflow_context
-        )        
+            agent_list=agent_list,
+            agent_config=agent_configs,
+            agent_prompt=agent_prompts,
+            platform_guardrails=self.config_validator["platform"]["guardrails"],
+            application_policy=self.config_validator["application_policy"]["policy"],
+            workflow_policy=self.config_validator["workflow_policy"]["policy"],
+            workflow_config=self.config_validator["workflow_config"]
+              )        

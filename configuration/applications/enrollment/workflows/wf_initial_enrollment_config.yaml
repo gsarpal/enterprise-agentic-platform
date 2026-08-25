@@ -2,10 +2,6 @@ workflow:
 
   name: initial_enrollment
 
-  policy:
-    manual_review_enabled: true
-    confidence_threshold: 0.90
-    policy_type: confidence_based
 
 steps:
 
@@ -14,7 +10,7 @@ steps:
     agent: enrollment_agent
 
     consumes:
-      - source
+      - data/enrollment_data.csv
 
     produces:
       business:

@@ -1,0 +1,15 @@
+llm:
+  provider: gemini
+  model: gemini-2.5-flash
+
+  inference:
+    temperature: 0.0
+    max_tokens: 4096
+    top_p: 0.9
+  
+  timeout_seconds: 60
+
+  retry:
+    enabled: true
+    max_retries: 3
+    delay_seconds: 2

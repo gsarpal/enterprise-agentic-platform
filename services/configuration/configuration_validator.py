@@ -1,14 +1,17 @@
 from runtime.execution_context import ExecutionContext
 from pathlib import Path
+import yaml
+import logging
 
 class ConfigurationValidator:
-    def __init__(self, execution_context: ExecutionContext):
+    def __init__(self, execution_context: ExecutionContext, logger: logging.Logger):
         self.execution_context = execution_context
+        self.logger = logger
 
 # Read the configuration
 
     def _read_platform(self):
-        platform_path=Path(__file__).parent.parent / "configuration" / "platform.yaml"
+        platform_path=Path(__file__).parent.parent.parent / "configuration" / "platform.yaml"
 
         if not platform_path.exists():
             raise FileNotFoundError(f"Platform configuration not found: {platform_path}")
@@ -96,6 +99,9 @@ class ConfigurationValidator:
 
     def read_configuration(self):
 
+        self.logger.info("The Configuration Validation has started.")
+
+
         platform_config = self._read_platform()
         application_config = self._read_application(self.execution_context.request.app_name)
         application_policy = self._read_application_policy(self.execution_context.request.app_name)
@@ -106,7 +112,7 @@ class ConfigurationValidator:
             "platform": platform_config,
             "application": application_config,
             "application_policy": application_policy,
-            "workflow": workflow_config,
+            "workflow_config": workflow_config,
             "workflow_policy": workflow_policy,
         }
 
